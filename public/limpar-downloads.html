@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Limpar Downloads</title>
+    <style>
+        body {
+            background: #1a1a1a;
+            color: #ffd700;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #2a2a2a;
+            border: 2px solid #ffd700;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+        }
+        h1 { margin-top: 0; }
+        button {
+            background: #ffd700;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+        }
+        button:hover {
+            background: #ffed4e;
+        }
+        .success {
+            background: #4caf50;
+            color: white;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Limpar Histórico de Downloads</h1>
+        <p>Clique no botão abaixo para resetar os downloads e desbloquear os eBooks:</p>
+        <button onclick="limparHistorico()">Limpar Histórico</button>
+        <button onclick="location.href='http://localhost:3001/'">Voltar à Loja</button>
+        <div class="success" id="success">
+            ✅ Histórico limpo com sucesso!<br>
+            Redirecionando em 2 segundos...
+        </div>
+    </div>
+
+    <script>
+        function limparHistorico() {
+            console.log('🔄 Limpando histórico de downloads...');
+            
+            // Remover localStorage
+            localStorage.removeItem('ebook_download_history');
+            localStorage.removeItem('ebook_download_log');
+            localStorage.removeItem('ebook_download_stats');
+            localStorage.removeItem('ebook_access');
+            
+            console.log('✅ LocalStorage limpo');
+            console.log('📦 Keys restantes:', Object.keys(localStorage));
+            
+            // Mostrar mensagem de sucesso
+            document.getElementById('success').style.display = 'block';
+            
+            // Redirecionar após 2 segundos
+            setTimeout(() => {
+                window.location.href = 'http://localhost:3001/meus-downloads';
+            }, 2000);
+        }
+
+        // Mostrar status ao carregar
+        window.onload = function() {
+            console.log('📊 Status do localStorage:');
+            console.log('  - ebook_download_history:', localStorage.getItem('ebook_download_history') ? 'SIM' : 'NÃO');
+            console.log('  - ebook_download_log:', localStorage.getItem('ebook_download_log') ? 'SIM' : 'NÃO');
+        };
+    </script>
+</body>
+</html>
